@@ -1,35 +1,27 @@
 # CS-117 Open-Ended Lab Report: Campus Computer Lab Help Desk
-
-Name: Eman Fatima Qaiser<br>
-CMS ID: 584016<br>
-Class: 2K26-CS16<br>
+Name: Eman Fatima Qaiser  
+CMS ID: 584016  
+Class: 2K26-CS16  
 Repository: https://github.com/Eman-Fatima-Qaiser/helpdesk-lab
 
 ## 1. Design and why I chose it
-
 A single page with one stylesheet, because students need to find the reporting steps quickly. The steps are a numbered list because order matters. Records are stored in CSV and SQLite, which are small and need no server. The estimator is one Python file with one input-checking function, so invalid values are handled the same way everywhere.
 
 ## 2. Browser evidence
-
 **200 OK** (`localhost` and `style.css`): the server found the files and sent them.
 
-200 request
-
-<img src="report_images/image1.png" width="100%">
+![200 request](screenshots/200.png)
 
 **404 Not Found** (`missing.png`, requested on purpose):
 
+![404 request](screenshots/404.png)
+
 The 404 does not mean the server is down. The server received the request and replied; it only could not find that file. If the server were down, there would be no HTTP status at all, only a connection error. The `favicon.ico` 404 appears because the browser asks for a tab icon automatically and the page has none.
 
-404 request
-
-<img src="report_images/image2.png" width="100%">
-
 ## 3. Data cleaning and query results
-
 | Problem | Decision |
 |---|---|
-| Spaces in `desktop` | Removed |
+| Spaces in ` desktop ` | Removed |
 | Mixed capitals (desktop, printer, LAPTOP, active) | First letter capital |
 | D203 appears twice | Same type and location, so treated as one device; kept one row |
 | Missing status in the second D203 row | Used `Repair` from the complete D203 row |
@@ -42,13 +34,12 @@ The 404 does not mean the server is down. The server received the request and re
 
 Screenshots (in the screenshots folder): table.png, query1.png, query2.png, query3.png
 
-<table>
-<tr><td width="50%"><img src="report_images/image3.png" width="100%"></td><td width="50%"><img src="report_images/image4.png" width="100%"></td></tr>
-<tr><td width="50%"><img src="report_images/image5.png" width="100%"></td><td width="50%"><img src="report_images/image6.png" width="100%"></td></tr>
-</table>
+![table](screenshots/table.png)
+![query 1](screenshots/query1.png)
+![query 2](screenshots/query2.png)
+![query 3](screenshots/query3.png)
 
 ## 4. Program test cases
-
 | Test | Input | Predicted | Actual |
 |---|---|---|---|
 | Normal | 3 files: 100, 250, 150 MB; 1 GB; 20 Mbps; 2 copies | 1000 MB, 400 s, fits with low-space warning | 1000.00 MB, 400.00 s, fits with low-space warning |
@@ -58,12 +49,10 @@ My feature: multiple backup copies, and a warning when less than 10% of the spac
 
 Screenshots (in the screenshots folder): test1.png, test2.png
 
-<table>
-<tr><td width="50%"><img src="report_images/image7.png" width="100%"></td><td width="50%"><img src="report_images/image8.png" width="100%"></td></tr>
-</table>
+![normal test](screenshots/test1.png)
+![invalid test](screenshots/test2.png)
 
 ## 5. Cloud and virtual machine plan
-
 | Item | Where | Service model | Reason |
 |---|---|---|---|
 | Working device records | Local lab PC | Not hosted | Fast, works offline |
@@ -79,12 +68,11 @@ Screenshots (in the screenshots folder): test1.png, test2.png
 
 **Sharing test:** I shared `devices_clean.csv` (fictional data) as Viewer, then removed the access.
 
-<table>
-<tr><td width="50%"><img src="report_images/image9.png" width="100%"></td><td width="50%"><img src="report_images/image10.png" width="100%"></td></tr>
-</table>
+![shared](screenshots/share.png)
+
+![removed](screenshots/removed.png)
 
 ## 6. Problem, solution and improvement
-
 **Problem:** PowerShell could not run the web server. `python` showed "Python was not found" and `py` was not recognised.
 
 **Solution:** Python was installed only as part of Thonny, so Windows could not find it from PowerShell. I used Thonny's **Tools → Open system shell**, moved to the project folder and ran the server there.
@@ -92,7 +80,6 @@ Screenshots (in the screenshots folder): test1.png, test2.png
 **Improvement:** add an online form so students can submit reports and staff can track their status.
 
 ## Optional challenge: page does not open on a classmate's computer
-
 `localhost` means the classmate's own computer, so they must use my computer's IP address.
 
 1. **Connection:** check both computers are on the same network.
